@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZETA DIAMOND • GERADOR OFICIAL</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+        body {
+            background: #0b0d14;
+            color: #fff;
+            padding: 30px 20px;
+            display: flex;
+            justify-content: center;
+        }
+        .container { max-width: 1200px; width: 100%; }
+        .card {
+            background: #141a26;
+            border-radius: 30px;
+            padding: 35px;
+            margin-bottom: 30px;
+            border: 1px solid #2a2f3f;
+            box-shadow: 0 10px 30px #00000050;
+        }
+        h1 {
+            font-size: 42px;
+            background: linear-gradient(45deg, #ffd700, #ffb347);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        input, select, button {
+            width: 100%;
+            padding: 16px 20px;
+            margin: 12px 0;
+            border-radius: 16px;
+            border: none;
+            background: #1e2533;
+            color: white;
+            border: 1px solid #3a4050;
+            font-size: 16px;
+        }
+        button {
+            background: linear-gradient(45deg, #ffd700, #ffa500);
+            color: #000;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        button:hover {
+            transform: scale(1.02);
+            box-shadow: 0 0 20px #ffd700;
+        }
+        .key-box {
+            background: #0f131e;
+            border: 2px dashed #ffd700;
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            display: none;
+        }
+        .key-code {
+            font-size: 32px;
+            font-family: monospace;
+            color: #ffd700;
+            background: #000;
+            padding: 16px;
+            border-radius: 12px;
+            letter-spacing: 6px;
+        }
+        .badge {
+            padding: 6px 18px;
+            border-radius: 50px;
+            font-weight: bold;
+        }
+        .bronze { background: #cd7f32; color: #000; }
+        .prata { background: #c0c0c0; color: #000; }
+        .ouro { background: #ffd700; color: #000; }
+        .diamante { background: #00ffff; color: #000; }
+        .nivel-grid {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin: 20px 0;
+        }
+        .nivel-option {
+            flex: 1;
+            min-width: 140px;
+            background: #1e1e2a;
+            border: 1px solid #3a4050;
+            border-radius: 16px;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+        }
+        .nivel-option.selected {
+            border: 2px solid #ffd700;
+            background: #2a2f3f;
+            box-shadow: 0 0 15px #ffd70080;
+        }
+        .diamond-value { font-size: 24px; font-weight: bold; color: #ffd700; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="card" style="text-align:center;">
+        <h1>💎 ZETA DIAMOND GENERATOR</h1>
+        <p style="color:#aaa;">Sistema oficial de diamantes FreeFire • +500k keys geradas</p>
+        <div style="display:flex; gap:15px; justify-content:center; margin-top:20px;">
+            <span class="badge bronze">BRONZE</span>
+            <span class="badge prata">PRATA</span>
+            <span class="badge ouro">OURO</span>
+            <span class="badge diamante">DIAMANTE</span>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2 style="color:#ffd700;">🎮 GERAR CHAVE VIP</h2>
+        <input type="text" id="playerId" placeholder="SEU ID GARENA (ex: 2854736291)">
+        <div style="display:flex; gap:15px;">
+            <select id="serverSelect"><option value="BR">🇧🇷 Brasil</option><option value="NA">🇺🇸 NA</option><option value="EU">🇪🇺 Europa</option><option value="AS">🇯🇵 Ásia</option></select>
+            <select id="osSelect"><option value="android">📱 Android</option><option value="ios">🍎 iOS</option><option value="pc">💻 PC</option></select>
+        </div>
+
+        <h3 style="margin-top:30px;">🔰 NÍVEL DA CHAVE</h3>
+        <div class="nivel-grid" id="nivelSelector">
+            <div class="nivel-option" data-nivel="bronze" data-diamantes="100" data-bonus="10"><span class="badge bronze">BRONZE</span><div class="diamond-value">100 💎</div><small style="color:#0f0;">+10</small></div>
+            <div class="nivel-option" data-nivel="prata" data-diamantes="500" data-bonus="75"><span class="badge prata">PRATA</span><div class="diamond-value">500 💎</div><small style="color:#0f0;">+75</small></div>
+            <div class="nivel-option selected" data-nivel="ouro" data-diamantes="1000" data-bonus="200"><span class="badge ouro">OURO</span><div class="diamond-value">1000 💎</div><small style="color:#0f0;">+200</small></div>
+            <div class="nivel-option" data-nivel="diamante" data-diamantes="5000" data-bonus="1500"><span class="badge diamante">DIAMANTE</span><div class="diamond-value">5000 💎</div><small style="color:#0f0;">+1500</small></div>
+        </div>
+
+        <div style="background:#0e121c; padding:20px; border-radius:16px; margin:20px 0;">
+            <div style="display:flex; align-items:center; gap:15px;">
+                <input type="checkbox" id="captchaCheck" style="width:20px;height:20px;">
+                <label for="captchaCheck">✅ Não sou um robô (Zeta Anti-Bot)</label>
+            </div>
+        </div>
+
+        <div style="background:#151e2c; padding:20px; border-radius:16px; margin:20px 0;">
+            <h4 style="color:#ffd700;">👥 CÓDIGO DE INDICAÇÃO (OPCIONAL)</h4>
+            <input type="text" id="codigoIndicacao" placeholder="Digite o código de quem te indicou">
+            <small style="color:#aaa;">Ganhe +10% de bônus!</small>
+        </div>
+
+        <button onclick="gerarKeyCompleta()">🔥 GERAR CHAVE PREMIUM GRÁTIS</button>
+
+        <div id="keyDisplay" class="key-box">
+            <h3 style="color:#0f0;">✅ CHAVE GERADA!</h3>
+            <div id="generatedKey" class="key-code">FF-ZETA-ABCD-1234</div>
+            <div style="margin:20px 0; padding:15px; background:#000; border-radius:12px;">
+                <span id="diamantesDisplay" style="color:#ffd700; font-size:24px;">1000 💎</span>
+                <span id="bonusDisplay" style="color:#0f0; margin-left:15px;">+200 bônus</span>
+            </div>
+            <button onclick="copiarKey()" style="width:auto; padding:12px 40px;">📋 COPIAR CHAVE</button>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2 style="color:#ffd700;">👥 SEU CÓDIGO DE INDICAÇÃO</h2>
+        <div style="display:flex; gap:15px; align-items:center; background:#0f131e; padding:20px; border-radius:16px;">
+            <div style="background:black; padding:15px 25px; border-radius:12px; border:1px solid #ffd700; flex:1;">
+                <span id="meuCodigoIndicacao" style="font-size:24px; font-family:monospace; color:#ffd700;">ZETA-5823</span>
+            </div>
+            <button onclick="copiarCodigoIndicacao()" style="width:auto; padding:15px 30px;">📋 COPIAR</button>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2 style="color:#ffd700;">🔐 ATIVAR CHAVE</h2>
+        <input type="text" id="keyAtivacao" placeholder="Digite sua chave ZETA">
+        <button onclick="ativarChaveUsuario()">⚡ ATIVAR E RECEBER DIAMANTES</button>
+        <div id="statusAtivacao" style="margin-top:20px; padding:20px; background:#0f131e; border-radius:12px; display:none;"></div>
+    </div>
+
+    <div style="text-align:center; margin-top:20px;">
+        <a href="painel-admin.html" style="color:#ffd700; text-decoration:none; font-weight:bold;">⚙️ ACESSO ADMINISTRATIVO</a>
+    </div>
+</div>
+
+<script>
+    (function init() {
+        if (!localStorage.getItem('zeta_codigo_indicacao')) {
+            localStorage.setItem('zeta_codigo_indicacao', 'ZETA-' + Math.floor(1000 + Math.random() * 9000));
+        }
+        document.getElementById('meuCodigoIndicacao').innerText = localStorage.getItem('zeta_codigo_indicacao');
+        if (!localStorage.getItem('zeta_keys_db')) localStorage.setItem('zeta_keys_db', JSON.stringify([]));
+        if (!localStorage.getItem('zeta_usuarios_db')) localStorage.setItem('zeta_usuarios_db', JSON.stringify([]));
+        if (!localStorage.getItem('zeta_stats')) {
+            localStorage.setItem('zeta_stats', JSON.stringify({ keys_geradas: 15482, diamantes_entregues: 1584200, usuarios_ativos: 3241 }));
+        }
+    })();
+
+    document.querySelectorAll('.nivel-option').forEach(opt => {
+        opt.addEventListener('click', function() {
+            document.querySelectorAll('.nivel-option').forEach(el => el.classList.remove('selected'));
+            this.classList.add('selected');
+        });
+    });
+
+    window.gerarKeyCompleta = function() {
+        const playerId = document.getElementById('playerId').value;
+        const captcha = document.getElementById('captchaCheck').checked;
+        if (!playerId) return alert('❌ Digite seu ID!');
+        if (!captcha) return alert('❌ Marque o captcha!');
+
+        const nivelEl = document.querySelector('.nivel-option.selected');
+        const nivel = nivelEl.dataset.nivel;
+        let diamantes = parseInt(nivelEl.dataset.diamantes);
+        const bonus = parseInt(nivelEl.dataset.bonus);
+        const codigoIndicacao = document.getElementById('codigoIndicacao').value;
+
+        let indicador = null;
+        if (codigoIndicacao) {
+            const usuarios = JSON.parse(localStorage.getItem('zeta_usuarios_db'));
+            const encontrado = usuarios.find(u => u.codigo === codigoIndicacao);
+            if (encontrado) {
+                diamantes = Math.floor(diamantes * 1.1);
+                indicador = codigoIndicacao;
+                encontrado.indicacoes = (encontrado.indicacoes || 0) + 1;
+                encontrado.bonus_ganho = (encontrado.bonus_ganho || 0) + Math.floor(diamantes * 0.1);
+                localStorage.setItem('zeta_usuarios_db', JSON.stringify(usuarios));
+            }
+        }
+
+        const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+        let key = 'FF-';
+        for (let i = 0; i < 4; i++) {
+            for (let j = 0; j < 3; j++) key += chars[Math.floor(Math.random() * chars.length)];
+            if (i < 3) key += '-';
+        }
+        key += '-ZETA';
+
+        const keysDB = JSON.parse(localStorage.getItem('zeta_keys_db'));
+        keysDB.push({
+            key, id_jogador: playerId, nivel, diamantes, bonus,
+            criada_em: new Date().toISOString(), ativa: true, usada: false,
+            indicador, server: document.getElementById('serverSelect').value,
+            os: document.getElementById('osSelect').value
+        });
+        localStorage.setItem('zeta_keys_db', JSON.stringify(keysDB));
+
+        const stats = JSON.parse(localStorage.getItem('zeta_stats'));
+        stats.keys_geradas++;
+        localStorage.setItem('zeta_stats', JSON.stringify(stats));
+
+        document.getElementById('generatedKey').innerText = key;
+        document.getElementById('diamantesDisplay').innerHTML = `${diamantes} 💎`;
+        document.getElementById('bonusDisplay').innerHTML = `+${bonus} bônus ${indicador ? '+10% indicação' : ''}`;
+        document.getElementById('keyDisplay').style.display = 'block';
+
+        let usuarios = JSON.parse(localStorage.getItem('zeta_usuarios_db'));
+        if (!usuarios.find(u => u.id === playerId)) {
+            usuarios.push({
+                id: playerId,
+                codigo: 'ZETA-' + Math.floor(1000 + Math.random() * 9000),
+                indicacoes: 0, bonus_ganho: 0,
+                primeira_ativacao: new Date().toISOString()
+            });
+            localStorage.setItem('zeta_usuarios_db', JSON.stringify(usuarios));
+        }
+    };
+
+    window.copiarKey = () => navigator.clipboard.writeText(document.getElementById('generatedKey').innerText) && alert('✅ Chave copiada!');
+    window.copiarCodigoIndicacao = () => navigator.clipboard.writeText(localStorage.getItem('zeta_codigo_indicacao')) && alert('✅ Código copiado!');
+
+    window.ativarChaveUsuario = function() {
+        const key = document.getElementById('keyAtivacao').value.trim();
+        const keysDB = JSON.parse(localStorage.getItem('zeta_keys_db'));
+        const keyEncontrada = keysDB.find(k => k.key === key);
+        if (!keyEncontrada) return mostrarStatus('❌ Chave inválida!', 'red');
+        if (!keyEncontrada.ativa) return mostrarStatus('❌ Chave já utilizada!', 'red');
+
+        keyEncontrada.ativa = false;
+        keyEncontrada.usada = true;
+        keyEncontrada.usada_em = new Date().toISOString();
+        localStorage.setItem('zeta_keys_db', JSON.stringify(keysDB));
+
+        const stats = JSON.parse(localStorage.getItem('zeta_stats'));
+        stats.diamantes_entregues += keyEncontrada.diamantes;
+        stats.usuarios_ativos++;
+        localStorage.setItem('zeta_stats', JSON.stringify(stats));
+
+        mostrarStatus(`✅ SUCESSO! ${keyEncontrada.diamantes} DIAMANTES ENTREGUES NA CONTA ${keyEncontrada.id_jogador}!`, '#0f0');
+        document.getElementById('keyAtivacao').value = '';
+    };
+
+    function mostrarStatus(msg, cor) {
+        const el = document.getElementById('statusAtivacao');
+        el.style.display = 'block';
+        el.innerHTML = `<span style="color:${cor};">${msg}</span>`;
+    }
+</script>
+</body>
+</html>

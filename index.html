@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZETA ADMIN • PAINEL SUPREMO</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Courier New', monospace; }
+        body {
+            background: #0a0c0f;
+            color: #0f0;
+            padding: 40px 20px;
+        }
+        .container { max-width: 1400px; margin: auto; }
+        .header {
+            background: #000;
+            border: 2px solid #0f0;
+            padding: 30px;
+            margin-bottom: 30px;
+            text-shadow: 0 0 10px #0f0;
+        }
+        h1, h2 { color: #0f0; text-transform: uppercase; letter-spacing: 4px; }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        .card {
+            background: #111;
+            border: 1px solid #0f0;
+            padding: 25px;
+            box-shadow: 0 0 20px rgba(0,255,0,0.2);
+        }
+        .card h3 {
+            color: #0f0;
+            border-bottom: 1px dashed #0f0;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+        input, select, button, textarea {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            background: #000;
+            border: 1px solid #0f0;
+            color: #0f0;
+            font-family: monospace;
+        }
+        button {
+            background: #0f0;
+            color: #000;
+            font-weight: bold;
+            cursor: pointer;
+            border: none;
+        }
+        button:hover {
+            background: #0c0;
+            box-shadow: 0 0 20px #0f0;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+        th, td {
+            border: 1px solid #0f0;
+            padding: 12px;
+            text-align: left;
+        }
+        th { background: #000; color: #0f0; }
+        .stat-number {
+            font-size: 36px;
+            font-weight: bold;
+            color: #0f0;
+            text-shadow: 0 0 15px #0f0;
+        }
+        .menu {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+        .menu button {
+            width: auto;
+            padding: 15px 25px;
+            background: #111;
+            color: #0f0;
+            border: 1px solid #0f0;
+        }
+        .menu button.active {
+            background: #0f0;
+            color: #000;
+        }
+        .tab { display: none; }
+        .tab.active { display: block; }
+        .status-ativo { color: #0f0; font-weight: bold; }
+        .status-usado { color: #f00; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <h1>🏴‍☠️ ZETA ADMIN PANEL</h1>
+        <p style="color:#0f0;">SISTEMA DE GERENCIAMENTO SUPREMO • ACESSO RESTRITO</p>
+    </div>
+
+    <div class="menu">
+        <button onclick="ativarAba('dashboard')" id="btn-dashboard" class="active">📊 DASHBOARD</button>
+        <button onclick="ativarAba('keys')" id="btn-keys">🔑 GERENCIAR KEYS</button>
+        <button onclick="ativarAba('gerar')" id="btn-gerar">⚡ GERAR KEYS</button>
+        <button onclick="ativarAba('usuarios')" id="btn-usuarios">👥 USUÁRIOS</button>
+        <button onclick="ativarAba('indicacoes')" id="btn-indicacoes">🤝 INDICAÇÕES</button>
+        <button onclick="ativarAba('logs')" id="btn-logs">📝 LOGS</button>
+        <button onclick="exportarCSV()" style="background:#0f0; color:#000;">📤 EXPORTAR CSV</button>
+    </div>
+
+    <div id="dashboard" class="tab active">
+        <div class="grid">
+            <div class="card"><h3>🔑 KEYS GERADAS</h3><div class="stat-number" id="statsKeys">0</div></div>
+            <div class="card"><h3>💎 DIAMANTES ENTREGUES</h3><div class="stat-number" id="statsDiamantes">0</div></div>
+            <div class="card"><h3>👥 USUÁRIOS ATIVOS</h3><div class="stat-number" id="statsUsuarios">0</div></div>
+            <div class="card"><h3>💰 TAXA DE ATIVAÇÃO</h3><div class="stat-number" id="statsTaxa">0%</div></div>
+        </div>
+        <div class="grid">
+            <div class="card"><h3>📊 KEYS POR NÍVEL</h3><div id="nivelStats">Carregando...</div></div>
+            <div class="card"><h3>📱 PLATAFORMAS</h3><div id="platformStats">Carregando...</div></div>
+            <div class="card"><h3>🌍 SERVIDORES</h3><div id="serverStats">Carregando...</div></div>
+        </div>
+    </div>
+
+    <div id="keys" class="tab">
+        <div class="card">
+            <h3>🔑 TODAS AS KEYS</h3>
+            <div style="display:flex; gap:10px; margin-bottom:20px;">
+                <input type="text" id="searchKey" placeholder="🔍 Buscar key ou ID...">
+                <select id="filterStatus"><option value="all">Todas</option><option value="ativa">Ativas</option><option value="usada">Usadas</option></select>
+                <button onclick="carregarTabelaKeys()">Filtrar</button>
+            </div>
+            <div style="overflow-x:auto;"><table id="tabelaKeys"><thead><tr><th>KEY</th><th>ID</th><th>NÍVEL</th><th>💎</th><th>STATUS</th><th>DATA</th></tr></thead><tbody id="keysTableBody"><tr><td colspan="6">Carregando...</td></tr></tbody></table></div>
+        </div>
+    </div>
+
+    <div id="gerar" class="tab">
+        <div class="grid">
+            <div class="card">
+                <h3>⚡ GERAR KEY ÚNICA</h3>
+                <select id="nivelKeyUnica"><option value="bronze">BRONZE 100💎</option><option value="prata">PRATA 500💎</option><option value="ouro" selected>OURO 1000💎</option><option value="diamante">DIAMANTE 5000💎</option></select>
+                <input type="text" id="idParaKey" placeholder="ID do jogador (opcional)">
+                <button onclick="gerarKeyAdmin()">🔑 GERAR KEY</button>
+            </div>
+            <div class="card">
+                <h3>📦 GERAR LOTE</h3>
+                <select id="nivelLote"><option value="bronze">BRONZE</option><option value="prata">PRATA</option><option value="ouro">OURO</option><option value="diamante">DIAMANTE</option></select>
+                <input type="number" id="qtdLote" placeholder="Quantidade" min="1" max="100" value="5">
+                <button onclick="gerarLoteKeys()">📦 GERAR LOTE</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="usuarios" class="tab">
+        <div class="card">
+            <h3>👥 USUÁRIOS CADASTRADOS</h3>
+            <div style="overflow-x:auto;"><table id="tabelaUsuarios"><thead><tr><th>ID</th><th>CÓDIGO</th><th>INDICAÇÕES</th><th>BÔNUS</th><th>PRIMEIRA ATIVAÇÃO</th></tr></thead><tbody id="usuariosTableBody"><tr><td colspan="5">Carregando...</td></tr></tbody></table></div>
+        </div>
+    </div>
+
+    <div id="indicacoes" class="tab">
+        <div class="card">
+            <h3>🤝 RANKING DE INDICAÇÕES</h3>
+            <table><thead><tr><th>#</th><th>CÓDIGO</th><th>INDICAÇÕES</th><th>BÔNUS GERADO</th></tr></thead><tbody id="rankingBody"></tbody></table>
+        </div>
+    </div>
+
+    <div id="logs" class="tab">
+        <div class="card">
+            <h3>📝 LOGS DO SISTEMA</h3>
+            <textarea id="logArea" rows="20" style="background:#000; color:#0f0; font-size:12px;" readonly></textarea>
+            <button onclick="limparLogs()" style="background:#f00; color:#fff;">🗑️ LIMPAR LOGS</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Inicialização
+    (function initAdmin() {
+        carregarDashboard();
+        carregarTabelaKeys();
+        carregarUsuarios();
+        carregarRanking();
+        carregarLogs();
+    })();
+
+    window.ativarAba = function(aba) {
+        document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+        document.querySelectorAll('.menu button').forEach(b => b.classList.remove('active'));
+        document.getElementById(aba).classList.add('active');
+        document.getElementById('btn-' + aba).classList.add('active');
+    };
+
+    // Estatísticas
+    function carregarDashboard() {
+        const keys = JSON.parse(localStorage.getItem('zeta_keys_db')) || [];
+        const stats = JSON.parse(localStorage.getItem('zeta_stats')) || { keys_geradas: 0, diamantes_entregues: 0, usuarios_ativos: 0 };
+        const ativas = keys.filter(k => k.ativa).length;
+        const usadas = keys.filter(k => k.usada).length;
+        const total = keys.length;
+        const taxa = total ? ((usadas / total) * 100).toFixed(1) : 0;
+
+        document.getElementById('statsKeys').innerText = stats.keys_geradas;
+        document.getElementById('statsDiamantes').innerText = stats.diamantes_entregues.toLocaleString();
+        document.getElementById('statsUsuarios').innerText = stats.usuarios_ativos;
+        document.getElementById('statsTaxa').innerText = taxa + '%';
+
+        // Níveis
+        const niveis = { bronze: 0, prata: 0, ouro: 0, diamante: 0 };
+        keys.forEach(k => { if (k.nivel) niveis[k.nivel]++ });
+        document.getElementById('nivelStats').innerHTML = `
+            <div>BRONZE: ${niveis.bronze}</div><div>PRATA: ${niveis.prata}</div><div>OURO: ${niveis.ouro}</div><div>DIAMANTE: ${niveis.diamante}</div>
+        `;
+
+        // Plataformas
+        const plat = { android: 0, ios: 0, pc: 0 };
+        keys.forEach(k => { if (k.os) plat[k.os]++ });
+        document.getElementById('platformStats').innerHTML = `
+            <div>ANDROID: ${plat.android}</div><div>iOS: ${plat.ios}</div><div>PC: ${plat.pc}</div>
+        `;
+
+        // Servidores
+        const servers = { BR: 0, NA: 0, EU: 0, AS: 0 };
+        keys.forEach(k => { if (k.server) servers[k.server]++ });
+        document.getElementById('serverStats').innerHTML = `
+            <div>🇧🇷 BR: ${servers.BR}</div><div>🇺🇸 NA: ${servers.NA}</div><div>🇪🇺 EU: ${servers.EU}</div><div>🇯🇵 AS: ${servers.AS}</div>
+        `;
+    }
+
+    window.carregarTabelaKeys = function() {
+        let keys = JSON.parse(localStorage.getItem('zeta_keys_db')) || [];
+        const filtro = document.getElementById('searchKey')?.value.toLowerCase() || '';
+        const status = document.getElementById('filterStatus')?.value || 'all';
+
+        if (filtro) keys = keys.filter(k => k.key.toLowerCase().includes(filtro) || (k.id_jogador && k.id_jogador.includes(filtro)));
+        if (status === 'ativa') keys = keys.filter(k => k.ativa);
+        if (status === 'usada') keys = keys.filter(k => k.usada);
+
+        let html = '';
+        keys.slice().reverse().forEach(k => {
+            html += `<tr>
+                <td style="color:#ffd700;">${k.key}</td>
+                <td>${k.id_jogador || '-'}</td>
+                <td><span class="badge ${k.nivel}">${k.nivel?.toUpperCase()}</span></td>
+                <td style="color:#ffd700;">${k.diamantes}💎</td>
+                <td class="${k.ativa ? 'status-ativo' : 'status-usado'}">${k.ativa ? 'ATIVA' : 'USADA'}</td>
+                <td>${new Date(k.criada_em).toLocaleString()}</td>
+            </tr>`;
+        });
+        document.getElementById('keysTableBody').innerHTML = html || '<tr><td colspan="6">Nenhuma key encontrada</td></tr>';
+    };
+
+    window.gerarKeyAdmin = function() {
+        const nivel = document.getElementById('nivelKeyUnica').value;
+        const id = document.getElementById('idParaKey').value || 'ADMIN';
+        const bonus = { bronze: 10, prata: 75, ouro: 200, diamante: 1500 }[nivel];
+        const diamantes = { bronze: 100, prata: 500, ouro: 1000, diamante: 5000 }[nivel];
+
+        const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+        let key = 'FF-';
+        for (let i = 0; i < 4; i++) {
+            for (let j = 0; j < 3; j++) key += chars[Math.floor(Math.random() * chars.length)];
+            if (i < 3) key += '-';
+        }
+        key += '-ZETA';
+
+        const keysDB = JSON.parse(localStorage.getItem('zeta_keys_db')) || [];
+        keysDB.push({ key, id_jogador: id, nivel, diamantes, bonus, criada_em: new Date().toISOString(), ativa: true, usada: false, server: 'BR', os: 'pc' });
+        localStorage.setItem('zeta_keys_db', JSON.stringify(keysDB));
+
+        const stats = JSON.parse(localStorage.getItem('zeta_stats'));
+        stats.keys_geradas++;
+        localStorage.setItem('zeta_stats', JSON.stringify(stats));
+
+        adicionarLog(`🔑 Key gerada pelo admin: ${key} (${nivel})`);
+        alert(`✅ Key gerada: ${key}`);
+        carregarDashboard();
+        carregarTabelaKeys();
+    };
+
+    window.gerarLoteKeys = function() {
+        const nivel = document.getElementById('nivelLote').value;
+        const qtd = parseInt(document.getElementById('qtdLote').value) || 1;
+        for (let i = 0; i < qtd; i++) gerarKeyAdmin();
+        alert(`📦 ${qtd} keys geradas!`);
+    };
+
+    window.carregarUsuarios = function() {
+        const usuarios = JSON.parse(localStorage.getItem('zeta_usuarios_db')) || [];
+        let html = '';
+        usuarios.forEach(u => {
+            html += `<tr>
+                <td>${u.id || '-'}</td>
+                <td style="color:#ffd700;">${u.codigo || '-'}</td>
+                <td>${u.indicacoes || 0}</td>
+                <td>${u.bonus_ganho || 0}💎</td>
+                <td>${u.primeira_ativacao ? new Date(u.primeira_ativacao).toLocaleString() : '-'}</td>
+            </tr>`;
+        });
+        document.getElementById('usuariosTableBody').innerHTML = html || '<tr><td colspan="5">Nenhum usuário</td></tr>';
+    };
+
+    window.carregarRanking = function() {
+        const usuarios = JSON.parse(localStorage.getItem('zeta_usuarios_db')) || [];
+        const ranking = usuarios.filter(u => u.indicacoes > 0).sort((a,b) => (b.indicacoes || 0) - (a.indicacoes || 0));
+        let html = '';
+        ranking.slice(0,10).forEach((u, i) => {
+            html += `<tr><td>${i+1}</td><td style="color:#ffd700;">${u.codigo}</td><td>${u.indicacoes}</td><td>${u.bonus_ganho || 0}💎</td></tr>`;
+        });
+        document.getElementById('rankingBody').innerHTML = html || '<tr><td colspan="4">Nenhuma indicação</td></tr>';
+    };
+
+    function adicionarLog(msg) {
+        let logs = JSON.parse(localStorage.getItem('zeta_logs')) || [];
+        logs.push({ timestamp: new Date().toISOString(), msg });
+        if (logs.length > 100) logs = logs.slice(-100);
+        localStorage.setItem('zeta_logs', JSON.stringify(logs));
+        carregarLogs();
+    }
+
+    function carregarLogs() {
+        const logs = JSON.parse(localStorage.getItem('zeta_logs')) || [];
+        let texto = '';
+        logs.reverse().forEach(log => texto += `[${new Date(log.timestamp).toLocaleString()}] ${log.msg}\n`);
+        document.getElementById('logArea').value = texto || 'Nenhum log registrado.';
+    }
+
+    window.limparLogs = function() {
+        localStorage.setItem('zeta_logs', JSON.stringify([]));
+        carregarLogs();
+    };
+
+    window.exportarCSV = function() {
+        const keys = JSON.parse(localStorage.getItem('zeta_keys_db')) || [];
+        let csv = "Key,ID Jogador,Nível,Diamantes,Status,Data\n";
+        keys.forEach(k => {
+            csv += `${k.key},${k.id_jogador || ''},${k.nivel},${k.diamantes},${k.ativa ? 'ATIVA' : 'USADA'},${k.criada_em}\n`;
+        });
+        const blob = new Blob([csv], { type: 'text/csv' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `zeta_keys_${new Date().toISOString().slice(0,10)}.csv`;
+        a.click();
+    };
+
+    // Auto refresh
+    setInterval(() => {
+        if (document.getElementById('dashboard').classList.contains('active')) carregarDashboard();
+        if (document.getElementById('keys').classList.contains('active')) carregarTabelaKeys();
+    }, 5000);
+</script>
+</body>
+</html>
